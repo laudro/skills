@@ -33,10 +33,21 @@
       "groupName": "github actions"
     },
     {
-      "description": "The @laudrohq packages are only read by the tests (the export names in code examples). A new major or minor can break an example: check the skill text in the same PR.",
-      "matchPackageNames": ["/^@laudrohq\\//"],
+      "description": "The @laudrohq packages and the laudro CLI are only read by the tests (example types, export names, CLI commands and flags). A new version can break the skill text: fix it in the same PR.",
+      "matchPackageNames": ["/^@laudrohq\\//", "laudro/cli"],
       "groupName": "laudro packages",
       "automerge": false
+    }
+  ],
+  "customManagers": [
+    {
+      "description": "The CLI release the tests check the skill commands against (scripts/get-cli.sh).",
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.laudro-cli-version$/"],
+      "matchStrings": ["^(?<currentValue>\\S+)"],
+      "depNameTemplate": "laudro/cli",
+      "datasourceTemplate": "github-releases",
+      "extractVersionTemplate": "^v(?<version>.+)$"
     }
   ]
 }

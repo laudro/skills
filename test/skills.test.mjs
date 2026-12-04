@@ -1,5 +1,8 @@
-// Checks every skill in skills/<name>/: front matter, one link per reference, links that resolve,
-// no real domains or secrets, and that code examples import only names the packages export.
+// Checks every skill in skills/<name>/: front matter and size by the Agent Skills spec
+// (https://agentskills.io/specification), one link per reference, links that resolve, no real
+// domains or secrets, no Laudro-internal words, and that code examples import only names the
+// packages export. The code examples are type-checked in examples.test.mjs, the CLI commands in
+// cli.test.mjs.
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
@@ -9,6 +12,38 @@ const root = path.resolve(import.meta.dirname, "..");
 const skills = readdirSync(path.join(root, "skills"), { withFileTypes: true })
   .filter((d) => d.isDirectory())
   .map((d) => d.name);
+
+/**
+ * Words that belong to Laudro's own code and servers. Outside developers never see these, so a
+ * skill must not use them. Add a word here when a review finds a new one.
+ */
+const INTERNAL = [
+  [/\bworkers?\b/i, "the Laudro job runner: say what Laudro does, not which server does it"],
+  [/\bsite base\b/i, 'internal name: say "the `laudro init` template"'],
+  [/@laudro\//, "private package scope: public packages are @laudrohq/*"],
+  [/\bfake providers?\b/i, "Laudro's own test setup: say what a demo resto does"],
+  [/\bdev_outbox\b/i, "Laudro's own test table"],
+  [/\bsupabase\b/i, "Laudro's own database"],
+  [/\bmonorepo\b/i, "Laudro's own repo layout"],
+  [/(?<![\w./-])(apps|packages)\/[a-z]/, "a path in Laudro's own repo"],
+  [/\b(k8s|kubernetes|mash-cluster)\b/i, "Laudro's own hosting"],
+  [
+    /localhost:(3000|310[01]|3110|3120|3130|3200|32[234]0|5432\d)\b/,
+    "a port of Laudro's own dev setup",
+  ],
+];
+
+/** The front matter of a Markdown file as a map of `key: value` lines. */
+function frontMatter(text) {
+  const fm = /^---\n([\s\S]*?)\n---\n/.exec(text);
+  return Object.fromEntries(
+    (fm?.[1] ?? "")
+      .split("\n")
+      .map((line) => /^([a-z-]+):\s*(.*)$/.exec(line))
+      .filter(Boolean)
+      .map((m) => [m[1], m[2]]),
+  );
+}
 
 /** Where the types of each package entry live in node_modules. */
 const ENTRIES = {
@@ -60,6 +95,36 @@ for (const name of skills) {
     it("has SKILL.md with its name and a description", () => {
       const text = readFileSync(path.join(dir, "SKILL.md"), "utf8");
       assert.match(text, new RegExp(`^---\\nname: ${name}\\ndescription: .{40,}\\n---\\n`));
+    });
+
+    it("follows the Agent Skills spec for name, description and size", () => {
+      const text = readFileSync(path.join(dir, "SKILL.md"), "utf8");
+      const fm = frontMatter(text);
+      // name: 1-64 chars, a-z 0-9 and single hyphens, not at the start or end, same as the folder.
+      assert.match(name, /^[a-z0-9]+(-[a-z0-9]+)*$/, "folder name");
+      assert.ok(name.length <= 64, "name is over 64 characters");
+      assert.equal(fm.name, name);
+      assert.ok(fm.description.length <= 1024, "description is over 1024 characters");
+      // The spec: keep SKILL.md under 500 lines and its body under about 5000 tokens.
+      assert.ok(text.split("\n").length < 500, "SKILL.md has 500 lines or more");
+      const body = text.replace(/^---\n[\s\S]*?\n---\n/, "");
+      assert.ok(
+        body.length / 4 < 5000,
+        `SKILL.md body is about ${Math.round(body.length / 4)} tokens`,
+      );
+    });
+
+    it("uses no Laudro-internal words", () => {
+      const files = [...mdFiles, path.join(dir, "README.md")].filter((f) => existsSync(f));
+      for (const file of files) {
+        const lines = readFileSync(file, "utf8").split("\n");
+        lines.forEach((line, i) => {
+          for (const [re, why] of INTERNAL) {
+            const m = re.exec(line);
+            assert.ok(!m, `${path.relative(dir, file)}:${i + 1}: "${m?.[0]}" (${why})`);
+          }
+        });
+      }
     });
 
     it("links every reference from SKILL.md", () => {
