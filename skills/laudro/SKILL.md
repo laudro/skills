@@ -63,4 +63,4 @@ To add a language to the template site: run `laudro lang add <code>`, and add th
 
 ## Verify with laudro doctor
 
-Run `laudro doctor` in the site folder (add `--json` for an agent; `--production` before go-live). It checks the env, the site secret against the API, the restaurant status and the SDK version. Exit code 0 means no check failed; 1 means at least one did. Then run the site's own checks: `pnpm typecheck`, `pnpm test` and `pnpm build`. A demo resto sends no messages to guests (the worker records them as "would send"), so a request you post shows up in the console inbox and in `laudro requests list` (demo only).
+Run `laudro doctor` in the site folder (add `--json` for an agent; `--production` before go-live). It checks the env, the site secret against the API, the restaurant status and the SDK version. Exit code 0 means no check failed; 1 means at least one did. Then run the site's own checks: `pnpm typecheck`, `pnpm test` and `pnpm build`. A demo resto sends no messages to guests (Laudro records them as "would send"), so a request you post shows up in the console inbox and in `laudro requests list` (demo only).
