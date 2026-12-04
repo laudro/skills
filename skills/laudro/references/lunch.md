@@ -34,7 +34,7 @@ import { LaudroApiError } from "@laudrohq/sdk/next";
 import { addIsoWeeks, hasLunchFrom, isoWeek, lunchEmpty } from "@laudrohq/site-kit";
 import { notFound } from "next/navigation";
 import { getLunchWeek, getSite, getToday } from "@/lib/data";
-import { langOf } from "@/lib/lang";
+import { langOf } from "@/lib/site-langs";
 
 export const dynamic = "force-dynamic";
 
