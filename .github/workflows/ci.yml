@@ -4,6 +4,9 @@ on:
   pull_request:
   push:
     branches: [main]
+  # The release workflow starts this run for the version pull request: a pull request that
+  # GITHUB_TOKEN opens or updates starts no pull_request run by itself.
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -33,8 +36,16 @@ jobs:
       - name: Format
         run: pnpm format:check
 
+      # Front matter, links, internal words, typed code examples, CLI commands and flags.
       - name: Test
         run: pnpm test
+
+      # The reference checker of the Agent Skills spec (https://agentskills.io/specification).
+      - name: Agent Skills spec
+        run: |
+          for dir in skills/*/; do
+            pipx run --spec skills-ref==0.1.1 skills-ref validate "$dir"
+          done
 
       - name: Tarball check
         run: pnpm check:pack
