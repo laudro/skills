@@ -4,6 +4,7 @@
 //
 // An example may use the names in test/examples/globals.d.ts without declaring them. Imports from
 // `@/lib/*` resolve to test/examples/stubs/lib/, a copy of the `laudro init` template's exports.
+// `@/components/*` resolve to test/examples/stubs/components/, components an example writes.
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync, existsSync } from "node:fs";
@@ -63,6 +64,7 @@ it("type-checks the code examples", () => {
           noEmit: true,
           paths: {
             "@/lib/*": [path.join(stubs, "stubs", "lib", "*")],
+            "@/components/*": [path.join(stubs, "stubs", "components", "*")],
             "next/navigation": [path.join(stubs, "stubs", "next-navigation.d.ts")],
           },
         },
