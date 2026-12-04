@@ -37,6 +37,12 @@
       "matchPackageNames": ["/^@laudrohq\\//", "laudro/cli"],
       "groupName": "laudro packages",
       "automerge": false
+    },
+    {
+      "description": "Claude Code releases often: one PR a week is enough for the evals.",
+      "matchPackageNames": ["@anthropic-ai/claude-code"],
+      "groupName": "claude code",
+      "schedule": ["before 6am on monday"]
     }
   ],
   "customManagers": [
@@ -48,6 +54,14 @@
       "depNameTemplate": "laudro/cli",
       "datasourceTemplate": "github-releases",
       "extractVersionTemplate": "^v(?<version>.+)$"
+    },
+    {
+      "description": "The Claude Code version the agent evals run on (.github/workflows/evals.yml).",
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.github/workflows/evals\\.yml$/"],
+      "matchStrings": ["CLAUDE_CODE_VERSION: \"(?<currentValue>[^\"]+)\""],
+      "depNameTemplate": "@anthropic-ai/claude-code",
+      "datasourceTemplate": "npm"
     }
   ]
 }

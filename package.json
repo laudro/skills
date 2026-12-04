@@ -14,7 +14,8 @@
     "check:pack": "sh scripts/check-pack.sh",
     "verify": "pnpm format:check && pnpm test && pnpm check:pack",
     "changeset": "changeset",
-    "version-packages": "changeset version"
+    "version-packages": "changeset version",
+    "eval": "sh scripts/eval.sh"
   },
   "devDependencies": {
     "@changesets/cli": "^3.0.3",
