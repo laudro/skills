@@ -1,6 +1,6 @@
 {
   "name": "@laudrohq/skill",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "The Laudro agent skill: rules and references for building a restaurant website on the Laudro API.",
   "license": "MIT-0",
   "repository": {
