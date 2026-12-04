@@ -23,3 +23,13 @@ pnpm verify   # format, tests (spec, words, typed examples, CLI commands), tarba
 ```
 
 All of it must pass before a pull request is ready. CI also runs `skills-ref validate`, the reference checker of the spec. A version pull request gets its CI run from the release workflow.
+
+## Agent evals
+
+`evals/` holds eval cases for `claude plugin eval` (the repo root is a Claude Code plugin: `.claude-plugin/plugin.json`). Each case gives an agent a real task on a small site (`evals/_fixture/site.sh`, with the locked `@laudrohq` packages), once with the skill and once without, and graders check the files it wrote. A case passes at a score of 0.8 or more with the skill.
+
+- Run them with `pnpm eval` (all) or `pnpm eval --case booking-form`. Every run is a paid model call: about $4 for the suite, about $0.15 a run.
+- CI runs them on the version pull request (the release gate), every Monday, and by hand (Actions > Evals). They need the repository secret `ANTHROPIC_API_KEY`.
+- A case loads the skill from `.cache/eval-plugin` (`plugins:` in its `prompt.md`), a copy without `evals/`: an eval run denies reads in the plugin folder that holds the cases, so the skill could not read its `references/`.
+- Graders read files at fixed paths, so the prompt names the files. Prefer `regex` graders; use an `llm` grader only for wording, with concrete PASS and FAIL lines.
+- When a case fails, run it with `--runs 1 --ablation none --keep-temp` and read `out/trace.jsonl` in the kept folder.
