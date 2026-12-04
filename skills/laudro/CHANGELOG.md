@@ -1,5 +1,11 @@
 # @laudrohq/skill
 
+## 0.1.2
+
+### Patch Changes
+
+- ee14249: Fix the lunch week example: `langOf` comes from `@/lib/site-langs`, as in the `laudro init` template.
+
 ## 0.1.1
 
 ### Patch Changes
