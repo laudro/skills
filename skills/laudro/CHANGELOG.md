@@ -1,5 +1,11 @@
 # @laudrohq/skill
 
+## 0.1.3
+
+### Patch Changes
+
+- Opening hours: the "open now" example now works it out in the browser with `openStatus`, in a client component. The old example did it on the server, where a cached page can show an old state.
+
 ## 0.1.2
 
 ### Patch Changes
