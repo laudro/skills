@@ -1,0 +1,136 @@
+name: Release
+
+# Changesets, one merge: the pull request that changes a skill also runs `pnpm version-packages`,
+# so its merge has no pending changeset and the publish job releases each new version to npmjs.com.
+# Fallback: a changeset that reaches main without a version bump gets a "Version packages" pull
+# request (its CI does not start by itself: close and reopen it).
+# Publishing uses npm trusted publishing (OIDC) from the `npm` environment: no npm token is stored
+# here. Only the publish job can get an OIDC token. Provenance starts once the repo is public.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  version:
+    name: Version pull request
+    if: github.ref == 'refs/heads/main' && github.repository == 'laudro/skills'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      has-changesets: ${{ steps.changesets.outputs.has-changesets }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Version pull request
+        id: changesets
+        uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+        with:
+          version-script: pnpm version-packages
+          commit-message: "chore: version packages"
+          pr-title: "chore: version packages"
+
+  publish:
+    name: Publish to npm
+    needs: version
+    if: needs.version.outputs.has-changesets == 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          registry-url: https://registry.npmjs.org
+
+      - name: Install and check
+        run: pnpm install --frozen-lockfile && pnpm test && pnpm check:pack
+
+      # Trusted publishing needs npm 11.5.1 or later. Exact version, on purpose.
+      - name: Publish each skill that is not on npm yet
+        run: |
+          npm install -g npm@11.19.1
+          failed=""
+          for dir in skills/*/; do
+            name="$(node -p "require('./$dir/package.json').name")"
+            version="$(node -p "require('./$dir/package.json').version")"
+            if npm view "$name@$version" version >/dev/null 2>&1; then
+              echo "$name@$version is on npm already"
+            else
+              # One failure does not stop the others; the job fails at the end.
+              (cd "$dir" && npm publish --access public) || failed="$failed $name@$version"
+            fi
+          done
+          if [ -n "$failed" ]; then
+            echo "Publish failed:$failed" >&2
+            exit 1
+          fi
+
+  release:
+    name: Tags and GitHub releases
+    needs: [version, publish]
+    # Also after a partial publish failure: it only tags versions that are on npm.
+    if: always() && needs.version.result == 'success' && needs.version.outputs.has-changesets == 'false' && needs.publish.result != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Its own check, so a re-run still makes a release that failed after the npm publish.
+      # One tag per skill and version: <folder>@<version>, for example laudro@0.1.0.
+      - name: Create the releases that are missing
+        run: |
+          for dir in skills/*/; do
+            folder="$(basename "$dir")"
+            name="$(node -p "require('./$dir/package.json').name")"
+            version="$(node -p "require('./$dir/package.json').version")"
+            tag="$folder@$version"
+            if gh release view "$tag" >/dev/null 2>&1; then
+              echo "$tag exists"
+              continue
+            fi
+            if ! npm view "$name@$version" version >/dev/null 2>&1; then
+              echo "$name@$version is not on npm; no release"
+              continue
+            fi
+            notes=""
+            if [ -f "$dir/CHANGELOG.md" ]; then
+              notes="$(awk -v v="## $version" '$0==v{f=1;next} /^## /{f=0} f' "$dir/CHANGELOG.md")"
+            fi
+            gh release create "$tag" --target "$GITHUB_SHA" --title "$name $version" --notes "${notes:-Release $name $version}"
+          done

@@ -1,0 +1,26 @@
+{
+  "name": "laudro-skills",
+  "private": true,
+  "type": "module",
+  "license": "MIT-0",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check:pack": "sh scripts/check-pack.sh",
+    "verify": "pnpm format:check && pnpm test && pnpm check:pack",
+    "changeset": "changeset",
+    "version-packages": "changeset version"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^3.0.3",
+    "@laudrohq/sdk": "^0.10.2",
+    "@laudrohq/site-kit": "^0.12.2",
+    "@laudrohq/contracts": "^0.1.0",
+    "prettier": "^3.10.1"
+  }
+}

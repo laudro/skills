@@ -1,0 +1,30 @@
+{
+  "name": "@laudrohq/skill",
+  "version": "0.1.0",
+  "description": "The Laudro agent skill: rules and references for building a restaurant website on the Laudro API.",
+  "license": "MIT-0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/laudro/skills.git",
+    "directory": "skills/laudro"
+  },
+  "files": [
+    "SKILL.md",
+    "references",
+    "LICENSE",
+    "README.md"
+  ],
+  "exports": {
+    "./SKILL.md": "./SKILL.md",
+    "./references/*": "./references/*",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org",
+    "access": "public"
+  },
+  "homepage": "https://developers.laudro.app/docs/skill",
+  "bugs": {
+    "url": "https://github.com/laudro/skills/issues"
+  }
+}
