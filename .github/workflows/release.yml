@@ -113,11 +113,12 @@ jobs:
     # Also after a partial publish failure: it only tags versions that are on npm.
     if: always() && needs.version.result == 'success' && needs.version.outputs.has-changesets == 'false' && needs.publish.result != 'cancelled'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     permissions:
       contents: write
     env:
       GH_TOKEN: ${{ github.token }}
+      PUBLISH_RESULT: ${{ needs.publish.result }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -136,7 +137,24 @@ jobs:
               echo "$tag exists"
               continue
             fi
-            if ! npm view "$name@$version" version >/dev/null 2>&1; then
+            # npm takes a few minutes to show a new version. After a good publish, wait up to
+            # 5 minutes for it; after a failed one, check once.
+            tries=1
+            if [ "$PUBLISH_RESULT" = "success" ]; then tries=20; fi
+            found=""
+            i=0
+            while [ "$i" -lt "$tries" ]; do
+              if npm view "$name@$version" version --prefer-online >/dev/null 2>&1; then
+                found=1
+                break
+              fi
+              i=$((i + 1))
+              if [ "$i" -lt "$tries" ]; then
+                echo "$name@$version is not on npm yet; waiting ($i/$tries)"
+                sleep 15
+              fi
+            done
+            if [ -z "$found" ]; then
               echo "$name@$version is not on npm; no release"
               continue
             fi
