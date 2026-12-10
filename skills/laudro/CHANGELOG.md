@@ -1,5 +1,11 @@
 # @laudrohq/skill
 
+## 0.1.4
+
+### Patch Changes
+
+- e8ac696: The booking requests reference says the API refuses a time between two booking-time steps (such as 18:07) with a 422 and the code `off_grid`.
+
 ## 0.1.3
 
 ### Patch Changes
