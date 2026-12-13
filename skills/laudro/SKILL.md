@@ -17,7 +17,7 @@ Laudro is the backend for restaurant websites. A site reads restaurant data and 
 4. `laudro resto create --demo --name "Demo" --org <org id>`. This makes a demo resto in that org with made-up contact details, menus (with drinks and tags), one sold-out dish, two event packages, lunch for the next 5 weekdays, pages and booking settings: opening hours 10:00-22:00 (Fri and Sat to 23:00), kitchen hours 11:00-21:00 (Fri and Sat to 22:00), lunch hours 11:00-15:00 on weekdays, booking hours 11:00-20:00, and one special day (closed, 7 days from today, note "Private event"). The booking confirm text makes no SMS promise. It has no photos. Without `--org` the CLI makes a new org named like the resto.
 5. `laudro init my-site --resto <id>`. This makes a Next.js project with plain pages and a site secret in `.env.local`.
 6. Work in `my-site`. Build the design. Run `laudro doctor` to check the setup (see below).
-7. To see the requests your site sent, run `laudro requests list --resto <id>` (demo only), or sign in to the staff console with the same account (the quick start on the developer site gives its address).
+7. To see the requests your site sent, run `laudro requests list --resto <id>` (demo only), or sign in to the staff console with the same account (the quick start on the developer site gives its address). To see the site update, run `laudro demo flip --resto <id>` in the site folder and reload the menu page (demo only).
 8. Go-live stays in the Laudro developer site. Until go-live, robots blocks every crawler and pages carry `noindex`; this is expected and lifts by itself at go-live.
 
 ## Packages
