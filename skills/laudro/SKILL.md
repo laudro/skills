@@ -1,6 +1,6 @@
 ---
 name: laudro
-description: Build or change a restaurant website on the Laudro API. Use when the task reads restaurant data (site, menus, lunch, opening hours, pages, event packages), sends booking requests, event requests or contact messages, handles preview or content webhooks, runs the `laudro` CLI (auth, demo restaurants, init, doctor), or tests a Laudro site.
+description: Build or change a restaurant website on the Laudro API. Use when the task reads restaurant data (site, menus, lunch, opening hours, pages, event packages), sends booking requests or instant reservations, event requests or contact messages, handles preview or content webhooks, runs the `laudro` CLI (auth, demo restaurants, init, doctor), or tests a Laudro site.
 ---
 
 # Laudro
@@ -42,6 +42,7 @@ To add a language to the template site: run `laudro lang add <code>`, and add th
 ## References
 
 - [Booking requests](references/booking-requests.md): a request is not a booking; the site never says "confirmed".
+- [Instant reservations](references/instant-reservations.md): a confirmed table, only where the owner turned it on; one idempotency key; fall back to the request form.
 - [Opening hours](references/opening-hours.md): time zone, overnight ranges, special days, "open now".
 - [Languages and fallback](references/languages.md): `lang`, `lang_fallback`.
 - [Lunch](references/lunch.md): day and week reads, empty days.
@@ -55,7 +56,8 @@ To add a language to the template site: run `laudro lang add <code>`, and add th
 
 - Never expose the site secret to the browser. No `NEXT_PUBLIC_` variable, no client component import.
 - Never call the Laudro API from the browser. Post to the site's own `/api/*` route.
-- Never show a booking request as confirmed.
+- Never show a booking request as confirmed. Only an instant reservation the API answered `confirmed` is.
+- Never resubmit an instant reservation with a new `Idempotency-Key` after an unknown outcome.
 - Never show allergens the API did not send.
 - Never skip the webhook signature check.
 - Never hard-code restaurant text, prices or hours.
