@@ -16,20 +16,20 @@ An instant reservation is a table that is confirmed at once, with no staff step.
 
 Use the site kit. Do not write your own route, retry or key logic.
 
-```typescript
+```ts
 // src/app/api/reservation/route.ts
 import { createReservationHandler } from "@laudrohq/site-kit/server";
-import { getClient } from "@/lib/laudro";
+import { getLaudro } from "@/lib/laudro";
 
-export const POST = createReservationHandler({ client: getClient });
+export const POST = createReservationHandler({ client: getLaudro });
 ```
 
-```typescript
+```ts
 // src/app/api/reservation-availability/route.ts
 import { createReservationAvailabilityHandler } from "@laudrohq/site-kit/server";
-import { getClient } from "@/lib/laudro";
+import { getLaudro } from "@/lib/laudro";
 
-export const GET = createReservationAvailabilityHandler({ client: getClient });
+export const GET = createReservationAvailabilityHandler({ client: getLaudro });
 ```
 
 In a client component, `useInstantReservation({ action, tokenUrl, lang, timezone, build })` from `@laudrohq/site-kit/client` runs the form: `status`, `errors`, `message`, `reference`, `alternatives`, `fallback`, `onSubmit`. `timezone` is the `timezone` of the availability answer. Keep the hidden `website` honeypot and the form token (`tokenUrl`, `createFormTokenHandler`) like the request form. `reservationWords(lang)` gives the fixed words. See the site-kit reference for the signatures.
