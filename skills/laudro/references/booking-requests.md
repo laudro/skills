@@ -4,7 +4,7 @@ description: How to read the booking mode, list booking times and post booking, 
 
 # Booking requests
 
-A booking form sends a request. It does not make a reservation. Staff confirm later.
+A booking form sends a request. It does not make a reservation. Staff confirm later. For a table confirmed at once, see [Instant reservations](instant-reservations.md); use it only where `instantFor` is true, and keep this form as the fallback.
 
 ## Rules
 

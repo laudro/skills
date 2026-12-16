@@ -15,11 +15,11 @@ importers:
         specifier: ^0.1.0
         version: 0.1.0
       '@laudrohq/sdk':
-        specifier: ^0.10.2
-        version: 0.10.2
+        specifier: ^0.11.0
+        version: 0.11.0
       '@laudrohq/site-kit':
-        specifier: ^0.12.2
-        version: 0.12.2(next@16.5.0(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
+        specifier: ^0.13.0
+        version: 0.13.0(next@16.5.0(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       '@types/node':
         specifier: ^26.6.11
         version: 26.6.11
@@ -261,11 +261,13 @@ packages:
   '@laudrohq/contracts@0.1.0':
     resolution: {integrity: sha512-JoqcSz+marbrovPZ2FeO9aGYDcFrUkPBbGY9sK9uNXqQTZuer5A5IVZNcPJvL5j4QLIc12yUVRmfZ90mHiBZBg==}
 
-  '@laudrohq/sdk@0.10.2':
-    resolution: {integrity: sha512-1avzLHAAIeLMZIJWkLb+suVgHJ0ibmP7pkYit8ondwGXZWWtnG/rEbAEHIPtYWkFe/jLky3FHAWKsCdnGRtCNg==}
+  '@laudrohq/sdk@0.11.0':
+    resolution: {integrity: sha512-Ityw1qEOlJX8YzqkT8Bn1z+tO0N1Nf0hDGAI8hqem5vLk1DefLXli+p7Re1CMFdkEWAgqO9mPz+3TYSLIyhlNg==}
+    engines: {node: '>=22.12.0'}
 
-  '@laudrohq/site-kit@0.12.2':
-    resolution: {integrity: sha512-LofnYRixo2PZe5Yi7KU+/m8Z/baRtStYSuQT0QnTC7FXKSf1c+f53Z7V+kX3H1YqCvbHJ4zb7/RiZZEnVrZuJw==}
+  '@laudrohq/site-kit@0.13.0':
+    resolution: {integrity: sha512-/dQZYYCl3mxWnCmSZMBi093karRmH1h+Pe2OeXdM0v/gGdLnOxlXVnrYMQ0iOCmTrSBkCnDftGkCeKcsiXWVTw==}
+    engines: {node: '>=22.12.0'}
     peerDependencies:
       next: '>=16'
       react: '>=19'
@@ -528,8 +530,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  baseline-browser-mapping@2.11.42:
-    resolution: {integrity: sha512-zZavzWoNo65+3gcv5AQetEgQ86Rbsge3QPe3wjQFjl1D4/mYzqreOR6DkE0SMMBqYr95w0mLi+69+V0SSeOStQ==}
+  baseline-browser-mapping@2.11.44:
+    resolution: {integrity: sha512-PLpJYAY52EQ4M5wQLvf3P4xUN5YkMKgvSj4blxNwUphH7AqgHzXSscLg1xGVHJp0Q7bWAONvTQ8NjUo3R5ERIw==}
     engines: {node: '>=6.0.0'}
     hasBin: true
 
@@ -537,8 +539,8 @@ packages:
     resolution: {integrity: sha512-8zc+h51HxpodKsA7L4PpBNd+9qlrfuUcyUDE5a793BJfN4NZgwk7v9NmrY3ptZ+Sk0+ToigxSzkb47AsEgyizw==}
     engines: {node: '>=20.19.0'}
 
-  caniuse-lite@1.0.30001830:
-    resolution: {integrity: sha512-0TFl6VuW52V0JxUPXnqjNNxZ9I8bAH9to34KYZZBUWe/5yD+YBWda/mBXxlwnLLHm5LSoGyyo2KeuNheSJXywA==}
+  caniuse-lite@1.0.30001834:
+    resolution: {integrity: sha512-m7Jffh8Vc/0K0JdR3aX6Z7iwvq1uzJpGUCTdaiQwBCv2XY7RTB1+m4n102UYldosdAgKCDoilszszKnFxIetPA==}
 
   client-only@0.0.1:
     resolution: {integrity: sha512-IV3Ou0jSMzZrd3pZ48nLkT9DA7Ag1pnPzaiQhpW7c3RbcqqzvzzVu+L8gfqMp/8IM2MQtSiqaCxrrcfu8I8rMA==}
@@ -951,19 +953,20 @@ snapshots:
     dependencies:
       zod: 4.6.7
 
-  '@laudrohq/sdk@0.10.2':
+  '@laudrohq/sdk@0.11.0':
     dependencies:
       server-only: 0.0.1
       zod: 4.6.7
 
-  '@laudrohq/site-kit@0.12.2(next@16.5.0(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)':
+  '@laudrohq/site-kit@0.13.0(next@16.5.0(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@date-fns/tz': 1.5.0
-      '@laudrohq/sdk': 0.10.2
+      '@laudrohq/sdk': 0.11.0
       date-fns: 4.4.0
       next: 16.5.0(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       server-only: 0.0.1
+      zod: 4.6.7
 
   '@manypkg/find-root@3.1.0':
     dependencies:
@@ -1125,11 +1128,11 @@ snapshots:
   '@typescript/typescript-win32-x64@7.0.2':
     optional: true
 
-  baseline-browser-mapping@2.11.42: {}
+  baseline-browser-mapping@2.11.44: {}
 
   cac@7.1.1: {}
 
-  caniuse-lite@1.0.30001830: {}
+  caniuse-lite@1.0.30001834: {}
 
   client-only@0.0.1: {}
 
@@ -1174,8 +1177,8 @@ snapshots:
       '@next/env': 16.5.0
       '@next/safe-image-optimization': 0.0.5
       '@swc/helpers': 0.5.24
-      baseline-browser-mapping: 2.11.42
-      caniuse-lite: 1.0.30001830
+      baseline-browser-mapping: 2.11.44
+      caniuse-lite: 1.0.30001834
       postcss: 8.5.23
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)

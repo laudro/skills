@@ -24,8 +24,8 @@ cat > package.json <<'JSON'
   "type": "module",
   "scripts": { "dev": "next dev --port 3210", "build": "next build", "typecheck": "tsc --noEmit" },
   "dependencies": {
-    "@laudrohq/sdk": "^0.10.2",
-    "@laudrohq/site-kit": "^0.12.2",
+    "@laudrohq/sdk": "^0.11.0",
+    "@laudrohq/site-kit": "^0.13.0",
     "next": "^16.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
